@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body { background: #051414; color: #8ab8b8; font-family: monospace; margin: 0; padding: 15px; overflow: hidden; }
+  .top { display: flex; justify-content: space-between; font-size: 11px; border-bottom: 1px solid #1a3a3a; padding-bottom: 8px; }
+  .top b { color: #fff; font-size: 13px; }
+  canvas { width: 100%; height: 320px; margin-top: 25px; display: block; }
+  .bot { display: flex; justify-content: space-between; font-size: 10px; color: #5a8a8a; margin-top: 5px; }
+</style>
+</head>
+<body>
+<div class="top">
+  <div>Vortag:<br><b>8283.67</b></div>
+  <div>Erster:<br><b>8221.32</b></div>
+  <div>Höchster:<br><b>8385.89</b><br>13:07:23</div>
+  <div>Tiefster:<br><b>8202.10</b><br>15:14:44</div>
+  <div>Letzter:<br><b>8222.10</b><br>15:14:44</div>
+</div>
+<canvas id="c"></canvas>
+<div class="bot">
+  <span>09:00</span><span>10:05</span><span>11:10</span><span>12:15</span><span>13:20</span><span>14:25</span><span>15:30</span>
+</div>
+<script>
+  const c = document.getElementById("c"), x = c.getContext("2d");
+  c.width = 400; c.height = 260;
+  const pts = new Array(
+    200,195,205,190,200,198,202,195,200,180,150,120,
+    105,110,140,115,65,30,25,30,65,120,105,115,
+    145,125,130,170,195,200,192,202,196,200,195
+  );
+  let i = 0; x.strokeStyle = "#7fe5c5"; x.lineWidth = 2.5; x.beginPath();
+  function draw() {
+    if (i < pts.length) {
+      let px = (i / (pts.length - 1)) * 380 + 10;
+      let py = pts[i] + (Math.random() * 6 - 3);
+      if (i === 0) x.moveTo(px, py); else x.lineTo(px, py);
+      x.stroke(); i++; setTimeout(draw, 85);
+    }
+  }
+  draw();
+</script>
+</body>
+</html>
